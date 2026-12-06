@@ -1,0 +1,45 @@
+### 1 登录
+POST http://127.0.0.1:3001/api/auth/login
+Content-Type: application/json
+
+{"username":"你的账号","password":"你的本地密码"}
+
+### 2 当前用户（把下面 Bearer 换成真实 token）
+GET http://127.0.0.1:3001/api/auth/me
+Authorization: Bearer 这里粘贴token
+
+### 3 列表
+GET http://127.0.0.1:3001/api/tickets
+Authorization: Bearer 这里粘贴token
+
+### 4 按 priority 筛
+GET http://127.0.0.1:3001/api/tickets?priority=Must
+Authorization: Bearer 这里粘贴token
+
+### 5 新建卡
+POST http://127.0.0.1:3001/api/tickets
+Authorization: Bearer 这里粘贴token
+Content-Type: application/json
+
+{"type":"功能诉求","source":"客服会话","description":"Day7演示卡","priority":"Should","owner":"林舟"}
+
+### 6 待确认 → 处理中（把 URL 里的 1 改成「### 5 新建」返回的 data.id）
+PATCH http://127.0.0.1:3001/api/tickets/1/status
+Authorization: Bearer 这里粘贴token
+Content-Type: application/json
+
+{"status":"处理中"}
+
+### 7 处理中 → 已上线（id 必须与第 6 步相同）
+PATCH http://127.0.0.1:3001/api/tickets/1/status
+Authorization: Bearer 这里粘贴token
+Content-Type: application/json
+
+{"status":"已上线"}
+
+### 8 非法迁移应 400（对已上线的卡迁回待确认；或对新建待确认卡直接迁已上线）
+PATCH http://127.0.0.1:3001/api/tickets/1/status
+Authorization: Bearer 这里粘贴token
+Content-Type: application/json
+
+{"status":"待确认"}

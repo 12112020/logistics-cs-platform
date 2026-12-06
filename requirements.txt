@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+langchain-core
+langchain-openai
+langgraph
+numpy
+python-dotenv
+python-multipart
+opencv-python-headless
